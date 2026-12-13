@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дашборд руководителя — ООО «ОкнаПро»</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563EB'/><text x='50' y='68' font-size='46' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>ОК</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#2563EB;
+    --blue-dark:#1D4ED8;
+    --green:#10B981;
+    --green-dark:#059669;
+    --red:#EF4444;
+    --red-soft:#FEF2F2;
+    --gray:#6B7280;
+    --gray-light:#F3F4F6;
+    --text:#1F2937;
+    --border:#E5E7EB;
+    --card-shadow:0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    display:flex;align-items:center;justify-content:center;
+    background:#0F172A;font-family:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    color:var(--text);overflow:hidden;
+  }
+  #stage{
+    width:1920px;height:1080px;background:#FFFFFF;flex:0 0 auto;
+    transform-origin:center center;
+    display:flex;flex-direction:column;
+    padding:20px 24px 24px;gap:16px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    height:64px;flex:0 0 64px;display:flex;align-items:center;
+    padding:0 4px;border-bottom:1px solid var(--border);
+  }
+  .logo{display:flex;align-items:center;gap:12px;min-width:340px}
+  .logo-mark{
+    width:40px;height:40px;border-radius:11px;flex:0 0 40px;
+    background:linear-gradient(135deg,#2563EB,#10B981);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-weight:800;font-size:15px;letter-spacing:-.5px;
+    box-shadow:0 4px 10px rgba(37,99,235,.28);
+  }
+  .logo-text b{display:block;font-size:15px;font-weight:700;letter-spacing:-.2px}
+  .logo-text span{display:block;font-size:11px;color:var(--gray);letter-spacing:.4px;text-transform:uppercase;font-weight:500}
+  header h1{
+    flex:1;text-align:center;font-size:22px;font-weight:700;
+    letter-spacing:-.4px;color:#111827;
+  }
+  .header-right{
+    min-width:340px;display:flex;align-items:center;justify-content:flex-end;gap:16px;
+  }
+  .date-block{text-align:right;line-height:1.25}
+  .date-block .d1{font-size:13.5px;font-weight:600;color:var(--text)}
+  .date-block .d2{font-size:11.5px;color:var(--gray);font-weight:500}
+  .avatar{
+    width:40px;height:40px;border-radius:50%;flex:0 0 40px;
+    background:#E0E7FF;color:var(--blue-dark);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:14px;border:2px solid #fff;
+    box-shadow:0 0 0 1px var(--border);
+  }
+
+  /* ---------- KPI BAR ---------- */
+  .kpi-bar{
+    flex:0 0 146px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  }
+  .kpi{
+    background:#fff;border:1px solid var(--border);border-radius:14px;
+    padding:16px 18px;display:flex;flex-direction:column;
+    box-shadow:var(--card-shadow);position:relative;overflow:hidden;
+  }
+  .kpi::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:var(--accent,var(--blue));opacity:.9;
+  }
+  .kpi-top{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .kpi-ico{
+    width:30px;height:30px;border-radius:9px;flex:0 0 30px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--accent-soft,#EFF6FF);color:var(--accent,var(--blue));
+  }
+  .kpi-label{font-size:12.5px;font-weight:600;color:var(--gray);letter-spacing:.1px}
+  .kpi-value{font-size:31px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;margin-top:2px}
+  .kpi-sub{font-size:11.5px;color:var(--gray);font-weight:500;margin-top:auto;padding-top:8px}
+  .kpi-sub .red{color:var(--red);font-weight:700}
+  .kpi-sub b{color:var(--text);font-weight:700}
+
+  .bar{height:5px;border-radius:3px;background:var(--gray-light);overflow:hidden;margin-top:9px}
+  .bar > i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#10B981,#34D399)}
+  .trend{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:700;color:var(--green-dark);
+    background:#ECFDF5;border-radius:6px;padding:2px 7px;margin-top:9px;width:fit-content;
+  }
+  .neutral-tag{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11.5px;font-weight:600;color:var(--gray);
+    background:var(--gray-light);border-radius:6px;padding:2px 7px;margin-top:9px;width:fit-content;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--gray);display:inline-block}
+  .dot.green{background:var(--green)}
+
+  /* ---------- MAIN GRID ---------- */
+  main{
+    flex:1;display:grid;grid-template-columns:39.2% 1fr;
+    grid-template-rows:1fr 306px;gap:16px;min-height:0;
+  }
+  .card{
+    background:#fff;border:1px solid var(--border);border-radius:14px;
+    box-shadow:var(--card-shadow);display:flex;flex-direction:column;
+    min-height:0;overflow:hidden;
+  }
+  .card-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px 10px;flex:0 0 auto;
+  }
+  .card-head h2{font-size:14.5px;font-weight:700;letter-spacing:-.2px}
+  .card-head .hint{font-size:11px;color:var(--gray);font-weight:500}
+  .pill{
+    font-size:10.5px;font-weight:700;border-radius:20px;padding:3px 9px;
+    letter-spacing:.2px;
+  }
+  .pill.blue{background:#EFF6FF;color:var(--blue-dark)}
+  .pill.green{background:#ECFDF5;color:var(--green-dark)}
+  .pill.red{background:var(--red-soft);color:var(--red)}
+
+  /* ---------- FUNNEL ---------- */
+  .funnel-body{
+    flex:1;display:flex;flex-direction:column;justify-content:space-between;
+    padding:4px 18px 16px;min-height:0;
+  }
+  .funnel-row{display:flex;flex-direction:column;gap:5px}
+  .funnel-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+  .funnel-meta .name{font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px}
+  .funnel-meta .val{font-weight:700;color:var(--text);font-size:12.5px}
+  .funnel-meta .val small{font-weight:500;color:var(--gray);font-size:11px}
+  .funnel-track{
+    height:26px;border-radius:7px;background:var(--gray-light);overflow:hidden;position:relative;
+  }
+  .funnel-fill{
+    height:100%;border-radius:7px;display:flex;align-items:center;
+    padding-left:11px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.2px;
+    box-shadow:inset 0 -1px 0 rgba(0,0,0,.06);
+  }
+  .clock-alert{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:18px;height:18px;border-radius:50%;background:var(--red-soft);color:var(--red);
+    margin-left:2px;flex:0 0 18px;
+  }
+  .funnel-note{
+    font-size:10.5px;color:var(--gray);font-weight:500;padding:0 18px 12px;
+    display:flex;align-items:center;gap:6px;
+  }
+
+  /* ---------- CALENDAR ---------- */
+  .cal-grid{
+    flex:1;display:grid;grid-template-columns:repeat(7,1fr);
+    gap:8px;padding:0 16px 16px;min-height:0;
+  }
+  .day{
+    display:flex;flex-direction:column;min-height:0;
+    background:#FAFBFC;border:1px solid #F0F2F5;border-radius:10px;
+    overflow:hidden;
+  }
+  .day.today{background:#F5F9FF;border-color:#BFDBFE;box-shadow:0 0 0 1px #DBEAFE inset}
+  .day.warn{background:#FFF8F8;border-color:#FEE2E2}
+  .day-head{
+    padding:7px 8px 6px;border-bottom:1px solid #EDEFF3;
+    display:flex;align-items:baseline;justify-content:space-between;flex:0 0 auto;
+  }
+  .day.today .day-head{border-bottom-color:#DBEAFE}
+  .day-name{font-size:10.5px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px}
+  .day.today .day-name{color:var(--blue-dark)}
+  .day-num{font-size:13px;font-weight:800;color:var(--text);letter-spacing:-.3px}
+  .day.today .day-num{color:var(--blue-dark)}
+  .day-body{
+    flex:1;padding:6px;display:flex;flex-direction:column;gap:5px;overflow:hidden;
+  }
+  .ev{
+    background:#fff;border:1px solid var(--border);border-left:3px solid var(--blue);
+    border-radius:6px;padding:4px 6px;font-size:10px;line-height:1.3;
+    box-shadow:0 1px 1px rgba(16,24,40,.04);
+  }
+  .ev .who{font-weight:700;font-size:10px;color:var(--text);display:block}
+  .ev .what{color:#4B5563;font-weight:500;display:block;margin-top:1px}
+  .ev .time{color:var(--gray);font-weight:600;font-size:9.5px;display:block;margin-top:1px}
+  .ev.green{border-left-color:var(--green);background:#F7FEFB}
+  .ev.amber{border-left-color:#F59E0B;background:#FFFCF4}
+  .ev.done{border-left-color:var(--green);background:#F4FBF7;opacity:.92}
+  .ev .badge{
+    display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:700;
+    border-radius:4px;padding:1px 5px;margin-top:3px;
+  }
+  .badge.on{background:#ECFDF5;color:var(--green-dark)}
+  .badge.road{background:#FEF3C7;color:#B45309}
+  .badge.ok{background:#ECFDF5;color:var(--green-dark)}
+  .mini-btn{
+    display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:700;
+    background:var(--blue);color:#fff;border-radius:4px;padding:2px 6px;margin-top:3px;
+  }
+  .empty-slot{
+    border:1px dashed #FCA5A5;border-radius:6px;background:#FEF2F2;
+    flex:1;min-height:22px;display:flex;align-items:center;justify-content:center;
+    font-size:9px;font-weight:700;color:#EF4444;letter-spacing:.3px;
+  }
+  .empty-slot.muted{
+    border-color:#E5E7EB;background:transparent;color:#C3C8D0;font-weight:600;
+  }
+
+  /* ---------- PIE ---------- */
+  .pie-body{
+    flex:1;display:flex;align-items:center;gap:20px;padding:0 18px 10px;min-height:0;
+  }
+  .pie{
+    width:150px;height:150px;flex:0 0 150px;border-radius:50%;position:relative;
+    background:conic-gradient(
+      var(--blue) 0 50%,
+      var(--green) 50% 80%,
+      #9CA3AF 80% 100%
+    );
+    box-shadow:0 4px 14px rgba(16,24,40,.10);
+  }
+  .pie::after{
+    content:"";position:absolute;inset:33px;background:#fff;border-radius:50%;
+    box-shadow:0 0 0 1px rgba(0,0,0,.03) inset;
+  }
+  .pie-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;z-index:2;line-height:1.1;
+  }
+  .pie-center b{font-size:20px;font-weight:800;letter-spacing:-.6px}
+  .pie-center span{font-size:9.5px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+  .legend{flex:1;display:flex;flex-direction:column;gap:11px;min-width:0}
+  .leg{display:flex;align-items:flex-start;gap:9px}
+  .sw{width:11px;height:11px;border-radius:3px;flex:0 0 11px;margin-top:2px}
+  .leg-txt{font-size:12px;font-weight:600;line-height:1.25;min-width:0}
+  .leg-txt small{display:block;font-size:10.5px;color:var(--gray);font-weight:500;margin-top:1px}
+  .leg .pct{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--text);padding-left:8px}
+  .pie-note{
+    font-size:10.5px;color:var(--gray);font-weight:500;padding:10px 18px 14px;line-height:1.4;
+    border-top:1px solid var(--border);
+  }
+  .pie-note b{color:var(--text);font-weight:700}
+
+  /* ---------- TABLE ---------- */
+  .table-wrap{flex:1;overflow:hidden;padding:0 16px 14px;min-height:0}
+  table{width:100%;border-collapse:separate;border-spacing:0}
+  thead th{
+    font-size:10.5px;font-weight:700;color:var(--gray);text-transform:uppercase;
+    letter-spacing:.6px;text-align:left;padding:7px 10px;background:#FAFBFC;
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  }
+  thead th:first-child{border-left:1px solid var(--border);border-radius:8px 0 0 8px}
+  thead th:last-child{border-right:1px solid var(--border);border-radius:0 8px 8px 0;text-align:right}
+  tbody td{
+    padding:11px 10px;font-size:12.5px;font-weight:500;border-bottom:1px solid #F1F3F6;
+    vertical-align:middle;
+  }
+  tbody tr:last-child td{border-bottom:none}
+  tbody td.deal{font-weight:800;color:var(--blue-dark);letter-spacing:-.2px}
+  tbody td.sum{font-weight:800;letter-spacing:-.3px}
+  .stage{font-size:11px;font-weight:600;color:#4B5563}
+  .term{font-size:11.5px;font-weight:700}
+  .term.red{color:var(--red)}
+  .term.amber{color:#B45309}
+  .act{text-align:right}
+  .btn{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:700;letter-spacing:.1px;
+    border-radius:7px;padding:6px 11px;border:1px solid transparent;
+    cursor:default;white-space:nowrap;
+  }
+  .btn.primary{background:var(--blue);color:#fff;box-shadow:0 1px 2px rgba(37,99,235,.35)}
+  .btn.ghost{background:#fff;color:var(--blue-dark);border-color:#BFDBFE}
+  .row-alert td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+
+  /* ---------- VISUAL POLISH ---------- */
+  body{
+    background:
+      radial-gradient(circle at 12% 10%,rgba(37,99,235,.22),transparent 30%),
+      radial-gradient(circle at 88% 90%,rgba(16,185,129,.16),transparent 28%),
+      #0F172A;
+  }
+  #stage{
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 24px 80px rgba(2,6,23,.45);
+  }
+  header{
+    background:linear-gradient(90deg,rgba(239,246,255,.65),rgba(255,255,255,.9) 48%,rgba(236,253,245,.55));
+    border-radius:12px;
+    padding-left:14px;
+    padding-right:14px;
+  }
+  .logo-mark{transition:transform .2s ease,box-shadow .2s ease}
+  .logo:hover .logo-mark{transform:rotate(-4deg) scale(1.06);box-shadow:0 6px 16px rgba(37,99,235,.35)}
+  .kpi,.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .kpi:hover,.card:hover{
+    transform:translateY(-2px);
+    border-color:#BFDBFE;
+    box-shadow:0 8px 22px rgba(15,23,42,.09),0 2px 5px rgba(16,24,40,.06);
+  }
+  .kpi-value{background:linear-gradient(100deg,#111827,#374151);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .funnel-track,.bar{box-shadow:inset 0 1px 2px rgba(15,23,42,.05)}
+  .funnel-fill{transition:filter .2s ease,transform .2s ease}
+  .funnel-fill:hover{filter:saturate(1.15) brightness(1.04);transform:scaleY(1.05)}
+  .ev,.empty-slot,.btn{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+  .ev:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,.10)}
+  .empty-slot:hover{border-color:#93C5FD;background:#EFF6FF;color:var(--blue-dark)}
+  .btn{cursor:pointer}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(37,99,235,.20)}
+  .btn.primary:hover{background:var(--blue-dark)}
+  .btn.ghost:hover{background:#EFF6FF;border-color:#93C5FD}
+  tbody tr{transition:background-color .16s ease}
+  tbody tr:hover{background:#F8FAFC}
+  .avatar{transition:transform .2s ease,background-color .2s ease}
+  .avatar:hover{transform:scale(1.08);background:#DBEAFE}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+
+  /* ---------- RESPONSIVE LAYOUT ---------- */
+  @media (max-width: 1100px){
+    body{display:block;overflow:auto;background:#F8FAFC}
+    #stage{
+      width:100%;height:auto;min-height:100vh;transform:none!important;
+      padding:14px;gap:12px;border:0;border-radius:0;box-shadow:none;
+    }
+    header{min-height:64px;height:auto;flex:0 0 auto;flex-wrap:wrap;gap:10px;padding:10px 12px}
+    .logo{min-width:0;flex:1}
+    header h1{order:3;flex-basis:100%;text-align:left;font-size:20px;padding:3px 0 2px}
+    .header-right{min-width:0;gap:10px}
+    .kpi-bar{flex:0 0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .kpi{min-height:140px}
+    main{flex:0 0 auto;grid-template-columns:1fr;grid-template-rows:auto;gap:12px}
+    .card{min-height:260px}
+    .cal-grid{grid-template-columns:repeat(4,minmax(0,1fr));overflow:auto}
+    .day{min-width:130px}
+    .table-wrap{overflow-x:auto}
+    table{min-width:680px}
+  }
+  @media (max-width: 640px){
+    #stage{padding:8px;gap:10px}
+    header{padding:10px;gap:8px}
+    .logo-text b{font-size:13px}
+    .logo-text span{font-size:9px}
+    .logo-mark{width:36px;height:36px;flex-basis:36px;font-size:14px}
+    .header-right{margin-left:auto}
+    .date-block .d1{font-size:11px}
+    .date-block .d2{font-size:10px}
+    .avatar{width:36px;height:36px;flex-basis:36px;font-size:12px}
+    header h1{font-size:18px}
+    .kpi-bar{grid-template-columns:1fr;gap:10px}
+    .kpi{min-height:128px;padding:14px 16px}
+    .kpi-value{font-size:28px}
+    .card-head{padding:13px 14px 9px;gap:8px}
+    .card-head h2{font-size:13.5px}
+    .funnel-body{padding:4px 14px 14px}
+    .funnel-note{padding:0 14px 12px}
+    .cal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 10px 10px}
+    .day{min-width:0}
+    .day:nth-child(n+5){display:none}
+    .pie-body{flex-direction:column;justify-content:center;gap:14px;padding:4px 14px 14px}
+    .pie{width:124px;height:124px;flex-basis:124px}
+    .pie::after{inset:28px}
+    .legend{width:100%;gap:8px}
+    .table-wrap{padding:0 10px 10px}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="logo">
+      <div class="logo-mark">ОК</div>
+      <div class="logo-text">
+        <b>ООО «ОкнаПро»</b>
+        <span>Строительная компания</span>
+      </div>
+    </div>
+    <h1>Дашборд руководителя</h1>
+    <div class="header-right">
+      <div class="date-block">
+        <div class="d1">Вторник, 10.11.2026</div>
+        <div class="d2">Александр Макаров</div>
+      </div>
+      <div class="avatar">АМ</div>
+    </div>
+  </header>
+
+  <!-- ================= KPI BAR ================= -->
+  <section class="kpi-bar">
+
+    <!-- 1. Выручка -->
+    <div class="kpi" style="--accent:#10B981;--accent-soft:#ECFDF5">
+      <div class="kpi-top">
+        <div class="kpi-ico">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/>
+            <path d="M16 12h3"/><path d="M2 7l3-3h12l3 3"/>
+          </svg>
+        </div>
+        <span class="kpi-label">Выручка (месяц)</span>
+      </div>
+      <div class="kpi-value">1 250 000 ₽</div>
+      <div class="kpi-sub">План <b>1 500 000 ₽</b> &nbsp;|&nbsp; Выполнение <b>83%</b></div>
+      <div class="bar"><i style="width:83%"></i></div>
+    </div>
+
+    <!-- 2. Конверсия -->
+    <div class="kpi" style="--accent:#2563EB;--accent-soft:#EFF6FF">
+      <div class="kpi-top">
+        <div class="kpi-ico">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 4h18l-7 8v7l-4 2v-9L3 4Z"/>
+          </svg>
+        </div>
+        <span class="kpi-label">Конверсия (лид → оплата)</span>
+      </div>
+      <div class="kpi-value">22%</div>
+      <div class="kpi-sub">Цель <b>&gt; 20%</b> &nbsp;·&nbsp; вчера было 18%</div>
+      <div class="trend">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
+        </svg>
+        +4 п.п.
+      </div>
+    </div>
+
+    <!-- 3. Заявки -->
+    <div class="kpi" style="--accent:#6366F1;--accent-soft:#EEF2FF">
+      <div class="kpi-top">
+        <div class="kpi-ico">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>
+          </svg>
+        </div>
+        <span class="kpi-label">Новые заявки (сегодня)</span>
+      </div>
+      <div class="kpi-value">8</div>
+      <div class="kpi-sub">В работе: <b>5</b> &nbsp;|&nbsp; Потеряно: <b>0</b></div>
+      <div class="neutral-tag"><span class="dot green"></span> В норме</div>
+    </div>
+
+    <!-- 4. Дебиторка -->
+    <div class="kpi" style="--accent:#EF4444;--accent-soft:#FEF2F2">
+      <div class="kpi-top">
+        <div class="kpi-ico">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.1-2.5 3.9"/>
+            <path d="M12 17.2h.01"/>
+          </svg>
+        </div>
+        <span class="kpi-label">Дебиторская задолженность</span>
+      </div>
+      <div class="kpi-value">240 000 ₽</div>
+      <div class="kpi-sub">Просрочено: <span class="red">45 000 ₽</span></div>
+      <div class="bar" style="margin-top:9px"><i style="width:19%;background:linear-gradient(90deg,#EF4444,#F87171)"></i></div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+
+    <!-- ---------- FUNNEL ---------- -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Воронка продаж (в деньгах)</h2>
+        <span class="hint">Ноябрь 2026</span>
+      </div>
+      <div class="funnel-body">
+
+        <div class="funnel-row">
+          <div class="funnel-meta">
+            <span class="name">Новая заявка</span>
+            <span class="val">450 000 ₽ <small>· 12 шт.</small></span>
+          </div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:100%;background:linear-gradient(90deg,#3B82F6,#60A5FA)">12</div></div>
+        </div>
+
+        <div class="funnel-row">
+          <div class="funnel-meta">
+            <span class="name">Замер назначен</span>
+            <span class="val">320 000 ₽ <small>· 5 шт.</small></span>
+          </div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:70%;background:linear-gradient(90deg,#2563EB,#3B82F6)">5</div></div>
+        </div>
+
+        <div class="funnel-row">
+          <div class="funnel-meta">
+            <span class="name">
+              КП отправлено
+              <span class="clock-alert" title="Висит более 2 дней">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+              </span>
+            </span>
+            <span class="val">680 000 ₽ <small>· 4 шт.</small></span>
+          </div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:60%;background:linear-gradient(90deg,#F59E0B,#FBBF24)">4</div></div>
+        </div>
+
+        <div class="funnel-row">
+          <div class="funnel-meta">
+            <span class="name">Договор подписан</span>
+            <span class="val">410 000 ₽ <small>· 3 шт.</small></span>
+          </div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:40%;background:linear-gradient(90deg,#0EA5A4,#2DD4BF)">3</div></div>
+        </div>
+
+        <div class="funnel-row">
+          <div class="funnel-meta">
+            <span class="name">Оплата получена</span>
+            <span class="val">1 250 000 ₽ <small>· 10 шт.</small></span>
+          </div>
+          <div class="funnel-track"><div class="funnel-fill" style="width:30%;background:linear-gradient(90deg,#059669,#10B981)">10</div></div>
+        </div>
+
+      </div>
+      <div class="funnel-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+        </svg>
+        На стадии «КП отправлено» 2 сделки висят более 2 дней — требуется контроль.
+      </div>
+    </section>
+
+    <!-- ---------- CALENDAR ---------- -->
+    <section class="card">
+      <div class="card-head">
+        <h2>План монтажа на 10.11.2026</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="pill blue">Неделя 46</span>
+          <span class="pill green">2 бригады</span>
+        </div>
+      </div>
+
+      <div class="cal-grid">
+
+        <!-- ПН -->
+        <div class="day">
+          <div class="day-head"><span class="day-name">Пн</span><span class="day-num">09</span></div>
+          <div class="day-body">
+            <div class="ev done">
+              <span class="who">Иванов</span>
+              <span class="what">Замер · Ленина 5</span>
+              <span class="badge ok">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11L4 12"/></svg>
+                Выполнено
+              </span>
+            </div>
+            <div class="ev done">
+              <span class="who">Петров</span>
+              <span class="what">Монтаж · Мира 12</span>
+              <span class="badge ok">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11L4 12"/></svg>
+                Выполнено
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ВТ (сегодня) -->
+        <div class="day today">
+          <div class="day-head"><span class="day-name">Вт</span><span class="day-num">10</span></div>
+          <div class="day-body">
+            <div class="ev green">
+              <span class="who">Иванов</span>
+              <span class="time">09:00–14:00</span>
+              <span class="what">Монтаж, ул. Ленина, 5</span>
+              <span class="badge on">● На монтаже</span>
+              <span class="mini-btn">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h5.5v5.5"/><path d="M20 4 12 12"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+                Фото
+              </span>
+            </div>
+            <div class="ev amber">
+              <span class="who">Петров</span>
+              <span class="time">10:00–12:00</span>
+              <span class="what">Замер, ул. Мира, 10</span>
+              <span class="badge road">→ В пути</span>
+            </div>
+            <div class="ev">
+              <span class="who">Петров</span>
+              <span class="time">15:00–18:00</span>
+              <span class="what">Монтаж, пр. Победы, 1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- СР (завтра) -->
+        <div class="day warn">
+          <div class="day-head"><span class="day-name">Ср</span><span class="day-num">11</span></div>
+          <div class="day-body">
+            <div class="empty-slot">НЕТ РАБОТЫ</div>
+            <div class="empty-slot">НЕТ РАБОТЫ</div>
+            <div class="empty-slot">СВОБОДНО</div>
+          </div>
+        </div>
+
+        <!-- ЧТ -->
+        <div class="day">
+          <div class="day-head"><span class="day-name">Чт</span><span class="day-num">12</span></div>
+          <div class="day-body">
+            <div class="empty-slot muted">Свободно</div>
+            <div class="empty-slot muted">Свободно</div>
+          </div>
+        </div>
+
+        <!-- ПТ -->
+        <div class="day">
+          <div class="day-head"><span class="day-name">Пт</span><span class="day-num">13</span></div>
+          <div class="day-body">
+            <div class="empty-slot muted">Свободно</div>
+          </div>
+        </div>
+
+        <!-- СБ -->
+        <div class="day">
+          <div class="day-head"><span class="day-name">Сб</span><span class="day-num">14</span></div>
+          <div class="day-body">
+            <div class="empty-slot muted">Выходной</div>
+          </div>
+        </div>
+
+        <!-- ВС -->
+        <div class="day">
+          <div class="day-head"><span class="day-name">Вс</span><span class="day-num">15</span></div>
+          <div class="day-body">
+            <div class="empty-slot muted">Выходной</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ---------- PIE ---------- -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Источники заявок (месяц)</h2>
+        <span class="hint">48 заявок</span>
+      </div>
+      <div class="pie-body">
+        <div class="pie">
+          <div class="pie-center">
+            <b>48</b>
+            <span>заявок</span>
+          </div>
+        </div>
+        <div class="legend">
+          <div class="leg">
+            <span class="sw" style="background:#2563EB"></span>
+            <span class="leg-txt">Лендинг / Директ<small>24 заявки</small></span>
+            <span class="pct">50%</span>
+          </div>
+          <div class="leg">
+            <span class="sw" style="background:#10B981"></span>
+            <span class="leg-txt">Мессенджеры / Рекомендации<small>14 заявок</small></span>
+            <span class="pct">30%</span>
+          </div>
+          <div class="leg">
+            <span class="sw" style="background:#9CA3AF"></span>
+            <span class="leg-txt">Телефон / Холодная база<small>10 заявок</small></span>
+            <span class="pct">20%</span>
+          </div>
+        </div>
+      </div>
+      <div class="pie-note">
+        Стоимость лида: <b>Директ — 800 ₽</b> &nbsp;·&nbsp; <b>Рекомендации — 0 ₽</b>
+      </div>
+    </section>
+
+    <!-- ---------- ACTION LIST ---------- -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Сделки в красной зоне</h2>
+        <span class="pill red">3 требуют внимания</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:88px">Сделка</th>
+              <th style="width:150px">Клиент</th>
+              <th style="width:120px">Сумма</th>
+              <th style="width:150px">Стадия</th>
+              <th style="width:150px">Срок</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-alert">
+              <td class="deal">№102</td>
+              <td>Сидоров</td>
+              <td class="sum">120 000 ₽</td>
+              <td><span class="stage">КП отправлено</span></td>
+              <td><span class="term red">5 дней назад</span></td>
+              <td class="act">
+                <span class="btn primary">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+                  Позвонить
+                </span>
+              </td>
+            </tr>
+            <tr class="row-alert">
+              <td class="deal">№105</td>
+              <td>ООО «Вектор»</td>
+              <td class="sum">350 000 ₽</td>
+              <td><span class="stage">Договор</span></td>
+              <td><span class="term red">Аванс просрочен</span></td>
+              <td class="act">
+                <span class="btn primary">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-9A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+                  Написать
+                </span>
+              </td>
+            </tr>
+            <tr class="row-alert">
+              <td class="deal">№108</td>
+              <td>Иванова</td>
+              <td class="sum">90 000 ₽</td>
+              <td><span class="stage">Замер назначен</span></td>
+              <td><span class="term amber">Завтра 09:00</span></td>
+              <td class="act">
+                <span class="btn ghost">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                  Напомнить
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  /* Автомасштабирование макета 1920×1080 под окно браузера */
+  (function fit(){
+    var stage = document.getElementById('stage');
+    function resize(){
+      if (window.innerWidth <= 1100) {
+        stage.style.transform = 'none';
+        return;
+      }
+      var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      stage.style.transform = 'scale(' + s + ')';
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', resize);
+  })();
+</script>
+</body>
+</html>
